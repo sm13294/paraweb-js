@@ -32,7 +32,7 @@ import { ParallelPipelineGPU } from "./patterns/pipelineGPU";
 import { ParallelDivideAndConquerGPU } from "./patterns/divideAndConquerGPU";
 import * as resident from "./resident";
 
-// Smart per-pattern defaults (picked empirically in Section 6).
+// Smart per-pattern defaults (picked empirically in Section 5 of the paper).
 const ParallelDivideAndConquer = ParallelDivideAndConquerMP;
 const ParallelPipeline = ParallelPipelineMP;
 const ParallelReduce = ParallelReduceMP;

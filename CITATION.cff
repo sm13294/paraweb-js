@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: "If you use ParaWeb in academic work, please cite the article below."
+title: "ParaWeb: Parallel Programming Patterns for Web Development"
+type: software
+authors:
+  - family-names: Memeti
+    given-names: Suejb
+    affiliation: Linnaeus University
+repository-code: "https://github.com/sm13294/paraweb-js"
+license: MIT
+version: 1.1.0
+keywords:
+  - parallel programming
+  - parallel patterns
+  - algorithmic skeletons
+  - web workers
+  - WebGPU
+  - Node.js
+preferred-citation:
+  type: article
+  title: "ParaWeb: Parallel Programming Patterns for Web Development"
+  authors:
+    - family-names: Memeti
+      given-names: Suejb
+  journal: "International Journal of Parallel Programming"
+  volume: 55
+  issue: 1
+  start: 5
+  year: 2026
+  month: 12
+  issn: "1573-7640"
+  doi: "10.1007/s10766-026-00836-4"
+  url: "https://doi.org/10.1007/s10766-026-00836-4"

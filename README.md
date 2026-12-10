@@ -48,7 +48,7 @@ const y3 = await paraweb.gpu.map(               // WebGPU compute shader
   { wgsl: "sin(x) * cos(x * 0.5)" }, input);
 ```
 
-The bare `paraweb.<pattern>` entry points select the empirically best variant per pattern (see the paper's Section 6 for the full evaluation):
+The bare `paraweb.<pattern>` entry points select the empirically best variant per pattern (see Section 5 of the paper for the full evaluation):
 
 ```ts
 const y = await paraweb.map(f, input);  // uses Shared internally
@@ -128,24 +128,37 @@ npm run test:benchmark
 
 ## Results
 
-The figures below summarise the performance evaluation reported in the paper. The full evaluation is reproducible from this repository: run `npm run test:benchmark` for Node.js results and open the [browser benchmark dashboard](https://paraweb-js.vercel.app) for the in-browser numbers.
+The figures below summarise the performance evaluation reported in the paper, and their numbers follow the published article. The full evaluation is reproducible from this repository: run `npm run test:benchmark` for Node.js results and open the [browser benchmark dashboard](https://paraweb-js.vercel.app) for the in-browser numbers.
 
-**Figure 2 — Speedup across all ten patterns (Node.js, CPU variants):** speedup over a sequential JavaScript baseline, log-scale y-axis, plotted across data sizes (Medium / Large / Extremely Large) and thread counts (2--16). Most compute-bound patterns reach 9--12x at 16 threads on the Shared variant; Reduce/Scan are bandwidth-bound below an arithmetic-intensity threshold; D&C plateaus at ~2.7x because of FFT's intrinsic cross-stage synchronization.
+**Figure 1: Speedup across all ten patterns (Node.js, CPU variants).** Speedup over a plain-JavaScript sequential baseline on the MacBook Pro (Apple M3 Max), log-scale y-axis, across data sizes (Medium, Large, Extremely Large) and 2 to 16 threads. On Extremely Large inputs at 16 threads, Map, Filter, Reduce, Scan, Scatter, Farm and MapReduce reach 10.3x to 12.5x, Pipeline 8.7x and Stencil 6.9x. Divide-and-Conquer (FFT) stays below 4x because each butterfly stage must finish before the next; its MP variant is below 1x and is not plotted.
 
-![Speedup across all ten patterns](docs/images/fig2-speedups.png)
+![Speedup across all ten patterns](docs/images/fig1-cpu-speedups.png)
 
-**Figure 3 — Real-time image convolution case study (3840x2160):** speedup over a sequential CPU baseline as the kernel radius grows from 1 to 20 on a 4K image. The non-separable emboss filter reaches up to **414x** on WebGPU at radius 20, where the GPU's 5,120 parallel lanes absorb the quadratic per-pixel cost.
+**Figure 3: Real-time image convolution case study (3840x2160).** Speedup over each machine's own sequential CPU baseline as the kernel radius grows from 1 to 20, on the MacBook Pro (Apple M3 Max, solid lines) and the HP Z840 (NVIDIA TITAN Xp, dashed lines). At radius 20 the non-separable emboss filter reaches **424.3x** on the MacBook Pro GPU (73 ms against 31.2 s sequential) and 188.1x on the HP Z840 GPU, against 11.2x and 6.4x on 16 CPU threads.
 
 ![Image convolution case study](docs/images/fig3-casestudy.png)
 
 ## Citing
 
-If you use ParaWeb in academic work, please cite:
+If you use ParaWeb in academic work, please cite the article ([open access](https://doi.org/10.1007/s10766-026-00836-4)):
 
+> Memeti, S.: ParaWeb: Parallel Programming Patterns for Web Development. *International Journal of Parallel Programming* **55**(1), 5 (2026). https://doi.org/10.1007/s10766-026-00836-4
+
+```bibtex
+@article{Memeti2026,
+  author  = {Memeti, Suejb},
+  title   = {{ParaWeb}: Parallel Programming Patterns for Web Development},
+  journal = {International Journal of Parallel Programming},
+  year    = {2026},
+  volume  = {55},
+  number  = {1},
+  pages   = {5},
+  doi     = {10.1007/s10766-026-00836-4},
+  url     = {https://doi.org/10.1007/s10766-026-00836-4}
+}
 ```
-Memeti, S. ParaWeb: Parallel Programming Patterns for Web Development.
-International Journal of Parallel Programming, HLPP 2026 special issue (forthcoming).
-```
+
+GitHub's "Cite this repository" button (from [CITATION.cff](CITATION.cff)) gives the same reference in APA and BibTeX.
 
 ## License
 
